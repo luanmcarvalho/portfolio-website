@@ -2,25 +2,33 @@ import type { Config } from "tailwindcss";
 
 export default {
   content: [
-    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/data/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
     extend: {
-
       fontFamily: {
-        organica: ['organica-medium', 'sans-serif'],
-        organicaBold: ['organica-bold', 'sans-serif'],
-        organicaLight: ['organica-light', 'sans-serif'],
+        display: ["Organica", "sans-serif"],
+        organica: ["Organica", "sans-serif"],
+        sans: ["var(--font-roboto)", "system-ui", "sans-serif"],
+        mono: ["var(--font-geist-mono)", "ui-monospace", "monospace"],
       },
-
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
-        black: "#1E1E1E",
-        white: "#FEFEFE",
-        footer: "#D8D1C6",
+        hover: {
+          ink: "#242324",
+          obsidian: "#181718",
+          charcoal: "#2E2D2E",
+          gray: "#A6A5A3",
+          muted: "#6E6D6B",
+          bone: "#E7E7E3",
+          boneLight: "#F0F0EC",
+        },
+        black: "#242324",
+        white: "#E7E7E3",
+      },
+      transitionTimingFunction: {
+        editorial: "cubic-bezier(0.22, 1, 0.36, 1)",
       },
     },
   },

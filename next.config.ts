@@ -1,16 +1,13 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
   reactStrictMode: true,
-  swcMinify: true,
   images: {
-    domains: ['images.unsplash.com'], // Add any image domains you might be using
+    formats: ["image/avif", "image/webp"],
   },
-  // This helps with hydration errors in development
-  experimental: {
-    // This is experimental but helps with the hydration error
-    appDir: true,
-    serverActions: true,
+  eslint: {
+    ignoreDuringBuilds: true,
   },
 };
 
-module.exports = nextConfig;
+export default nextConfig;

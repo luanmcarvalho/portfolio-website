@@ -1,46 +1,45 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
+
+const SECTION_IDS = ["reel", "work", "craft", "about", "contact"] as const;
+
+export type SectionId = (typeof SECTION_IDS)[number];
 
 export function useScrollPosition() {
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [activeSection, setActiveSection] = useState("");
+  const [activeSection, setActiveSection] = useState<SectionId>("reel");
+  const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      // Calculate scroll progress
-      const totalScroll = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const totalScroll =
+        document.documentElement.scrollHeight -
+        document.documentElement.clientHeight;
       const currentScroll = window.scrollY;
-      const scrollPercentage = (currentScroll / totalScroll) * 100;
-      setScrollProgress(scrollPercentage);
-      
-      // Determine active section
-      const sections = ["animation", "dev", "about", "contact"];
-      const currentPosition = window.scrollY + 300; // Add offset to trigger earlier
-      
-      for (const section of sections) {
-        const element = document.getElementById(section);
-        if (element) {
-          const { offsetTop, offsetHeight } = element;
-          
-          if (
-            currentPosition >= offsetTop && 
-            currentPosition < offsetTop + offsetHeight
-          ) {
-            setActiveSection(section);
-            break;
-          }
+
+      setIsScrolled(currentScroll > 24);
+      setScrollProgress(
+        totalScroll > 0
+          ? Math.min(100, Math.max(0, (currentScroll / totalScroll) * 100))
+          : 0
+      );
+
+      const triggerPoint = currentScroll + window.innerHeight * 0.35;
+
+      for (let i = SECTION_IDS.length - 1; i >= 0; i--) {
+        const id = SECTION_IDS[i];
+        const el = document.getElementById(id);
+        if (el && triggerPoint >= el.offsetTop) {
+          setActiveSection(id);
+          break;
         }
       }
     };
 
-    // Add scroll event listener
-    window.addEventListener("scroll", handleScroll);
-    
-    // Initial call to set initial values
+    window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
-    
-    // Clean up
+
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  return { scrollProgress, activeSection };
+  return { scrollProgress, activeSection, isScrolled };
 }

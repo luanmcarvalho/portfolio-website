@@ -2,127 +2,161 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Official Hover Display Font — Organica (BrandGuidelines_HOVER.pdf p.14) */
 @font-face {
-  font-family: 'organica-bold';
-  src: url(/public/fonts/Organica\ Bold.otf) format('opentype');
-}
-
-@font-face {
-  font-family: 'organica-medium';
-  src: url(/public/fonts/Organica\ Medium.otf) format('opentype');
-}
-
-@font-face {
-  font-family: 'organica-regular';
-  src: url(/public/fonts/Organica\ Regular.otf) format('opentype');
+  font-family: "Organica";
+  src: url("/fonts/Organica%20Thin.otf") format("opentype");
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
-  font-family: 'organica-light';
-  src: url(/public/fonts/Organica\ Light.otf) format('opentype');
+  font-family: "Organica";
+  src: url("/fonts/Organica%20Light.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
 }
 
-body {
-  background-color: #FEFEFE;
+@font-face {
+  font-family: "Organica";
+  src: url("/fonts/Organica%20Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
 }
 
-.temp {
-  border: 1px solid red;
+@font-face {
+  font-family: "Organica";
+  src: url("/fonts/Organica%20Regular%20Italic.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
 }
 
-@keyframes marquee {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
+@font-face {
+  font-family: "Organica";
+  src: url("/fonts/Organica%20Medium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
 }
 
-.marquee-text {
-  font-size: clamp(6rem, 14vw, 14rem);
-  animation: marquee 667s linear infinite;
-  will-change: transform;
+@font-face {
+  font-family: "Organica";
+  src: url("/fonts/Organica%20SemiBold.otf") format("opentype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
 }
 
-.marquee-container {
-  height: 30vh;
-  position: relative;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
+@font-face {
+  font-family: "Organica";
+  src: url("/fonts/Organica%20SemiBold%20Italic.otf") format("opentype");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
 }
 
-.marquee-track {
-  display: flex;
-  animation: marquee 60s linear infinite;
-  will-change: transform;
-  white-space: nowrap;
-  opacity: 0.2; /* Make it more subtle */
-  font-size: clamp(3rem, 7vw, 12rem); /* Slightly smaller */
-}
-
-.marquee-content {
-  display: flex;
-  width: 50%; /* Each content div is half of the track */
-  font-size: clamp(4rem, 14vw, 14rem); /* Responsive font size */
-  white-space: nowrap;
-}
-
-@media (prefers-reduced-motion) {
-  .marquee-track {
-    animation-play-state: paused;
-  }
-}
-
-.video-modal {
-  animation: fadeIn 0.3s ease-out;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-.modal-content {
-  animation: scaleIn 0.3s ease-out;
-}
-
-@keyframes scaleIn {
-  from { transform: scale(0.95); }
-  to { transform: scale(1); }
-}
-
-.container-custom {
-  width: 100%;
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 0 2rem;
+@font-face {
+  font-family: "Organica";
+  src: url("/fonts/Organica%20Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
 }
 
 :root {
-  --h1: clamp(3.5rem, 5vw, 6rem);
-  --h2: clamp(2.5rem, 4vw, 4rem);
-  --h3: clamp(1.5rem, 2.5vw, 2.5rem);
-  --body: clamp(1rem, 1.15vw, 1.25rem);
+  --hover-ink: #242324;
+  --hover-obsidian: #181718;
+  --hover-gray: #A6A5A3;
+  --hover-bone: #E7E7E3;
 }
 
-.text-h1 {
-  font-size: var(--h1);
-  line-height: 1.1;
+html {
+  scroll-behavior: smooth;
+  background-color: var(--hover-bone);
+  color: var(--hover-ink);
 }
 
-.text-h2 {
-  font-size: var(--h2);
-  line-height: 1.2;
+body {
+  background-color: var(--hover-bone);
+  color: var(--hover-ink);
+  font-family: var(--font-roboto), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-.text-h3 {
-  font-size: var(--h3);
-  line-height: 1.3;
+::selection {
+  background-color: #242324;
+  color: #E7E7E3;
 }
 
-.text-body {
-  font-size: var(--body);
-  line-height: 1.6;
+.container-editorial {
+  width: 100%;
+  max-width: 1480px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(1.25rem, 3.5vw, 3.5rem);
+  padding-right: clamp(1.25rem, 3.5vw, 3.5rem);
+}
+
+/* Signature Hover Film Grain Overlay (inspired by BrandGuidelines_HOVER.pdf p.1 & p.19) */
+.hover-grain {
+  position: relative;
+}
+
+.hover-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+/* Subtle slow orbital rotation for Hover satellite accent */
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-orbit-slow {
+  animation: orbit-spin 18s linear infinite;
+}
+
+.animate-orbit-medium {
+  animation: orbit-spin 10s linear infinite;
+}
+
+@keyframes subtle-breathe {
+  0%, 100% {
+    transform: scale(1.015);
+  }
+  50% {
+    transform: scale(1.045);
+  }
+}
+
+.animate-reel-breathe {
+  animation: subtle-breathe 18s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-orbit-slow,
+  .animate-orbit-medium,
+  .animate-reel-breathe {
+    animation: none;
+  }
 }
