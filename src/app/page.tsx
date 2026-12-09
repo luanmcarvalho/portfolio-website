@@ -17,6 +17,8 @@ import {
   CLIENTS,
   DISCIPLINES,
   PIPELINE_TOOLS,
+  PRODUCTION_STACK,
+  INTERNATIONAL_PARTNERS,
   CONTACT_INFO,
   SOCIAL_LINKS,
   type VideoItem,
@@ -284,7 +286,7 @@ export default function Home() {
                     Luan Carvalho
                   </span>
                   <span className="text-hover-gray">·</span>
-                  <span>Senior Motion Designer</span>
+                  <span>Senior Motion Designer &amp; Creative Director</span>
                   <span className="text-hover-gray">·</span>
                   <span>7+ Years</span>
                 </div>
@@ -488,13 +490,14 @@ export default function Home() {
                 className="lg:col-span-7 space-y-6"
               >
                 <p className="font-display font-medium text-2xl sm:text-3xl md:text-[2.25rem] leading-[1.18] tracking-[-0.025em] text-hover-ink">
-                  I&apos;m Luan Carvalho—a Senior Motion Designer with over 7
-                  years turning brand strategy into expressive, tactile motion
+                  I&apos;m Luan Carvalho—a Senior Motion Designer &amp; Creative
+                  Director with over 7 years turning brand strategy into
+                  expressive, tactile motion
                   <span className="text-hover-gray">.</span>
                 </p>
 
                 <p className="text-base sm:text-lg leading-relaxed text-hover-muted font-light max-w-2xl">
-                  As founder and lead motion designer at{" "}
+                  As founder and creative director at{" "}
                   <span className="text-hover-ink font-normal">
                     Hover Studio
                   </span>
@@ -505,11 +508,51 @@ export default function Home() {
                 </p>
 
                 <p className="text-base sm:text-lg leading-relaxed text-hover-muted font-light max-w-2xl">
-                  My focus sits at the intersection of crisp graphic design,
-                  intentional timing, and clean technical execution—whether
-                  leading a project end-to-end or plugging directly into an
-                  established studio pipeline as a senior animator.
+                  Experienced across international remote pipelines,
+                  collaborating with global creative teams and agencies
+                  including{" "}
+                  {INTERNATIONAL_PARTNERS.map((partner, idx) => (
+                    <span key={partner}>
+                      <span className="text-hover-ink font-normal">
+                        {partner}
+                      </span>
+                      {idx < INTERNATIONAL_PARTNERS.length - 2
+                        ? ", "
+                        : idx === INTERNATIONAL_PARTNERS.length - 2
+                        ? ", and "
+                        : "."}
+                    </span>
+                  ))}
                 </p>
+
+                {/* Production Stack Block */}
+                <div className="border-t border-hover-ink/15 pt-7 mt-8">
+                  <div className="flex items-baseline justify-between gap-4 mb-4">
+                    <h3 className="font-display font-semibold text-lg sm:text-xl tracking-[-0.02em] text-hover-ink">
+                      Production Stack
+                      <span className="text-hover-gray">.</span>
+                    </h3>
+                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-hover-muted">
+                      2D · 3D · Rigging · AI
+                    </span>
+                  </div>
+
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3">
+                    {PRODUCTION_STACK.map((item, idx) => (
+                      <li
+                        key={item}
+                        className="flex items-center gap-3 py-2 border-b border-hover-ink/10 text-sm sm:text-[15px] text-hover-ink"
+                      >
+                        <span className="font-mono text-[11px] tabular-nums text-hover-gray">
+                          0{idx + 1}
+                        </span>
+                        <span className="font-display tracking-[-0.01em]">
+                          {item}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
 
                 {/* Key Senior Metrics Bar */}
                 <div className="grid grid-cols-3 gap-4 sm:gap-8 border-y border-hover-ink/15 py-7 my-8">

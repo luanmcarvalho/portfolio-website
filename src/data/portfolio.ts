@@ -264,14 +264,28 @@ export const DISCIPLINES = [
   },
 ];
 
+export const PRODUCTION_STACK = [
+  "After Effects",
+  "Cinema 4D / Blender",
+  "Duik Rigging",
+  "Illustrator / Photoshop",
+  "Hybrid AI Workflows",
+];
+
+export const INTERNATIONAL_PARTNERS = [
+  "Superside",
+  "ContentoNY",
+  "Light Touch Media Group",
+  "Adopets",
+];
+
 export const PIPELINE_TOOLS = [
   "After Effects",
-  "Cinema 4D",
-  "Blender",
-  "Illustrator",
-  "Photoshop",
+  "Cinema 4D / Blender",
+  "Duik Rigging",
+  "Illustrator / Photoshop",
+  "Hybrid AI Workflows",
   "Premiere Pro",
-  "2D / 3D Hybrid",
   "Compositing",
   "Styleframes",
   "Brand Motion Systems",
@@ -279,7 +293,7 @@ export const PIPELINE_TOOLS = [
 
 export const CONTACT_INFO = {
   name: "Luan Carvalho",
-  role: "Senior Motion Designer",
+  role: "Senior Motion Designer & Creative Director",
   studio: "Hover Studio",
   experience: "7+ Years",
   email: "luan@hoverstudio.tv",

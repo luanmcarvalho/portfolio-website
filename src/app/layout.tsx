@@ -25,16 +25,19 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Luan Carvalho — Senior Motion Designer | Hover Studio",
+  title: "Luan Carvalho | Senior Motion Designer & Creative Director",
   description:
-    "Senior Motion Designer & Director with 7+ years crafting 2D/3D animation, brand motion systems, and post-production for global brands and agencies.",
+    "Senior Motion Designer & Creative Director with 7+ years crafting 2D/3D animation, brand motion systems, and hybrid AI workflows for global brands and international studios.",
   keywords: [
     "senior motion designer",
+    "creative director",
     "motion design",
     "2D animation",
     "3D animation",
     "brand motion",
     "art direction",
+    "duik rigging",
+    "hybrid AI workflows",
     "post-production",
     "compositing",
     "Hover Studio",
@@ -49,17 +52,17 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Luan Carvalho — Senior Motion Designer | Hover Studio",
+    title: "Luan Carvalho | Senior Motion Designer & Creative Director",
     description:
-      "7+ years crafting 2D/3D animation, art direction, and post-production for global brands including BMW, Pringles, Vale, Jeep, Skol, and Wizard.",
+      "Senior Motion Designer & Creative Director with 7+ years crafting 2D/3D animation, creative direction, and post-production for global brands and studios including Superside, ContentoNY, BMW, Pringles, and Wizard.",
     url: "https://luanmcarvalho.com",
-    siteName: "Luan Carvalho — Hover Studio",
+    siteName: "Luan Carvalho — Senior Motion Designer & Creative Director",
     images: [
       {
         url: "/images/wizard-thumb.jpg",
         width: 1920,
         height: 1080,
-        alt: "Luan Carvalho — Senior Motion Designer | Hover Studio",
+        alt: "Luan Carvalho — Senior Motion Designer & Creative Director",
       },
     ],
     locale: "en_US",
@@ -67,9 +70,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Luan Carvalho — Senior Motion Designer | Hover Studio",
+    title: "Luan Carvalho | Senior Motion Designer & Creative Director",
     description:
-      "Senior Motion Designer crafting 2D/3D animation, design, and post-production for global brands.",
+      "Senior Motion Designer & Creative Director crafting 2D/3D animation, brand motion systems, and post-production for global brands.",
     images: ["/images/wizard-thumb.jpg"],
   },
   robots: {
@@ -109,7 +112,7 @@ export default function RootLayout({
               name: "Luan Carvalho",
               url: "https://luanmcarvalho.com",
               image: "https://luanmcarvalho.com/images/about-image.png",
-              jobTitle: "Senior Motion Designer",
+              jobTitle: "Senior Motion Designer & Creative Director",
               worksFor: {
                 "@type": "Organization",
                 name: "Hover Studio",
@@ -121,7 +124,7 @@ export default function RootLayout({
                 "https://instagram.com/hover.2d",
               ],
               description:
-                "Senior Motion Designer with 7+ years of experience specializing in 2D/3D animation, brand motion design, and post-production.",
+                "Senior Motion Designer & Creative Director with 7+ years of experience specializing in 2D/3D animation, brand motion design, post-production, and hybrid AI workflows.",
             }),
           }}
         />
