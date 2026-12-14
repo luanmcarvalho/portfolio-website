@@ -32,13 +32,13 @@ export default function ContactForm() {
       } else {
         setStatus("error");
         setErrorMessage(
-          "Could not send right now. Please email luan@hoverstudio.tv directly."
+          "Could not send right now. Please email luan@luanmcarvalho.com directly."
         );
       }
     } catch {
       setStatus("error");
       setErrorMessage(
-        "Network error. Please reach out directly at luan@hoverstudio.tv."
+        "Network error. Please reach out directly at luan@luanmcarvalho.com."
       );
     }
   };

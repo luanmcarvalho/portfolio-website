@@ -116,10 +116,10 @@ export default function RootLayout({
               worksFor: {
                 "@type": "Organization",
                 name: "Hover Studio",
-                url: "https://vimeo.com/hoverstudio",
+                url: "https://vimeo.com/luanmcarvalho",
               },
               sameAs: [
-                "https://vimeo.com/hoverstudio",
+                "https://vimeo.com/luanmcarvalho",
                 "https://www.linkedin.com/in/luanmcarvalho/",
                 "https://instagram.com/hover.2d",
               ],

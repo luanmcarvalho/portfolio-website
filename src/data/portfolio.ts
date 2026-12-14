@@ -40,20 +40,20 @@ export const DEMO_REEL: VideoItem & {
   loopVideoUrl?: string;
 } = {
   id: "demo-reel",
-  badge: "SHOWREEL · PREVIEW CUT",
+  badge: "SHOWREEL · 2026",
   client: "Hover Studio",
-  title: "Demo Reel — Featured Cut",
-  subtitle: "Wizard Brand Relaunch · Previewing while the 55s Reel 2026 cut finalizes",
-  categories: ["Brand Motion", "2D Animation"],
-  year: "2025",
-  duration: "01:08",
-  img: "/images/wizard-thumb.jpg",
-  vimeoId: "1060999864",
-  vimeoUrl: "https://vimeo.com/1060999864",
+  title: "Demo Reel 2026",
+  subtitle: "Selected Commercial Animation, Brand Motion & Post-Production",
+  categories: ["2D Animation", "3D Animation", "Brand Motion", "Compositing"],
+  year: "2026",
+  duration: "00:40",
+  img: "/images/reel-2026-thumb.jpg",
+  vimeoId: "1255321598",
+  vimeoUrl: "https://vimeo.com/1255321598",
   summary:
-    "Kinetic typography, bold brand motion systems, and high-tempo visual storytelling.",
-  role: "Motion Direction & 2D Animation",
-  loopVideoUrl: undefined,
+    "40-second commercial showreel spanning 2D/3D brand animation, kinetic typography, and compositing for global brands.",
+  role: "Senior Motion Design & Creative Direction",
+  loopVideoUrl: "/videos/reel-loop.mp4",
 };
 
 export const PROJECTS: VideoItem[] = [
@@ -296,7 +296,7 @@ export const CONTACT_INFO = {
   role: "Senior Motion Designer & Creative Director",
   studio: "Hover Studio",
   experience: "7+ Years",
-  email: "luan@hoverstudio.tv",
+  email: "luan@luanmcarvalho.com",
   phone: "+55 (91) 99158-9315",
   phoneHref: "tel:+5591991589315",
   location: "Belém, PA — Brazil",
@@ -307,8 +307,8 @@ export const CONTACT_INFO = {
 export const SOCIAL_LINKS = [
   {
     label: "Vimeo",
-    handle: "vimeo.com/hoverstudio",
-    href: "https://vimeo.com/hoverstudio",
+    handle: "vimeo.com/luanmcarvalho",
+    href: "https://vimeo.com/luanmcarvalho",
   },
   {
     label: "LinkedIn",
