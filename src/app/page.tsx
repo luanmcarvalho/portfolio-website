@@ -508,6 +508,13 @@ export default function Home() {
                 </p>
 
                 <p className="text-base sm:text-lg leading-relaxed text-hover-muted font-light max-w-2xl">
+                  I also study medicine, which helps me read clinical references,
+                  anatomy, and mechanism-of-action materials directly. I bring
+                  that scientific literacy to animation projects for biotech,
+                  pharma, and medical technology teams.
+                </p>
+
+                <p className="text-base sm:text-lg leading-relaxed text-hover-muted font-light max-w-2xl">
                   Experienced across international remote pipelines,
                   collaborating with global creative teams and agencies
                   including{" "}

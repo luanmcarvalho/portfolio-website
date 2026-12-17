@@ -27,7 +27,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: "Luan Carvalho | Senior Motion Designer & Creative Director",
   description:
-    "Senior Motion Designer & Creative Director with 7+ years crafting 2D/3D animation, brand motion systems, and hybrid AI workflows for global brands and international studios.",
+    "Senior 2D/3D Motion Designer and Creative Director with 7+ years in commercial animation. Medical student bringing scientific literacy to biotech, pharma, and medical technology projects.",
   keywords: [
     "senior motion designer",
     "creative director",
@@ -35,6 +35,8 @@ export const metadata: Metadata = {
     "2D animation",
     "3D animation",
     "brand motion",
+    "medical animation",
+    "biotech animation",
     "art direction",
     "duik rigging",
     "hybrid AI workflows",
