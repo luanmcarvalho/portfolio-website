@@ -684,7 +684,7 @@ export default function Home() {
                     <div className="flex flex-wrap items-center gap-3">
                       <a
                         href={`mailto:${CONTACT_INFO.email}`}
-                onClick={() => trackMetric("Contact Click")}
+                        onClick={() => trackMetric("Contact Click")}
                         className="font-display text-xl sm:text-2xl tracking-[-0.02em] text-hover-bone hover:text-hover-gray transition-colors underline underline-offset-4 decoration-hover-bone/25"
                       >
                         {CONTACT_INFO.email}
