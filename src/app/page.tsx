@@ -292,7 +292,7 @@ export default function Home() {
                 </div>
 
                 <h1 className="font-display font-medium text-4xl sm:text-5xl md:text-6xl xl:text-[4.25rem] leading-[1.02] tracking-[-0.035em] text-hover-ink">
-                  Motion direction &amp; animation built to move brands
+                  Commercial motion design for studios, agencies, and brands
                   <span className="text-hover-gray">.</span>
                 </h1>
               </div>
@@ -325,6 +325,16 @@ export default function Home() {
 
             {/* Full-Width Cinema Demo Reel Player */}
             <HeroReelStage onPlayReel={handleOpenReel} />
+            <div className="mt-4 flex justify-end">
+              <button
+                type="button"
+                onClick={() => scrollToSection("contact")}
+                className="inline-flex items-center gap-2 border border-hover-ink/20 px-4 py-3 text-sm font-medium text-hover-ink hover:bg-hover-ink hover:text-hover-bone transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hover-ink"
+              >
+                Check my availability
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
           </div>
         </section>
 
