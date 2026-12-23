@@ -513,6 +513,12 @@ export default function Home() {
                   that scientific literacy to animation projects for biotech,
                   pharma, and medical technology teams.
                 </p>
+                <a
+                  href="/medical"
+                  className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-hover-ink underline underline-offset-4 hover:text-hover-muted"
+                >
+                  Medical &amp; biotech motion <span aria-hidden="true">↗</span>
+                </a>
 
                 <p className="text-base sm:text-lg leading-relaxed text-hover-muted font-light max-w-2xl">
                   Experienced across international remote pipelines,
