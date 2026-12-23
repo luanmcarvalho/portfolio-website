@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { CONTACT_INFO } from "../data/portfolio";
+import { trackMetric } from "../lib/analytics";
 
 type FormStatus = "idle" | "submitting" | "success" | "error";
 
@@ -27,6 +28,7 @@ export default function ContactForm() {
       });
 
       if (response.ok) {
+        trackMetric("Form Conversion");
         setStatus("success");
         form.reset();
       } else {

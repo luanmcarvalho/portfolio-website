@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaVimeoV, FaLinkedinIn, FaInstagram } from "react-icons/fa";
 import { useScrollPosition, type SectionId } from "./hooks/useScrollPosition";
+import { trackMetric } from "../lib/analytics";
 import HeroReelStage from "../components/HeroReelStage";
 import WorkGrid from "../components/WorkGrid";
 import VideoModal from "../components/VideoModal";
@@ -48,6 +49,7 @@ export default function Home() {
   }, []);
 
   const handleOpenReel = useCallback(() => {
+    trackMetric("Reel Play");
     setPlaylist([DEMO_REEL]);
     setActiveVideo(DEMO_REEL);
   }, []);
@@ -244,6 +246,7 @@ export default function Home() {
             <div className="relative z-10 border-t border-hover-bone/15 pt-5 flex flex-col gap-3">
               <a
                 href={`mailto:${CONTACT_INFO.email}`}
+                onClick={() => trackMetric("Contact Click")}
                 className="font-display text-lg text-hover-bone"
               >
                 {CONTACT_INFO.email}
@@ -292,7 +295,7 @@ export default function Home() {
                 </div>
 
                 <h1 className="font-display font-medium text-4xl sm:text-5xl md:text-6xl xl:text-[4.25rem] leading-[1.02] tracking-[-0.035em] text-hover-ink">
-                  Motion direction &amp; animation built to move brands
+                  Commercial motion design for studios, agencies, and brands
                   <span className="text-hover-gray">.</span>
                 </h1>
               </div>
@@ -325,6 +328,19 @@ export default function Home() {
 
             {/* Full-Width Cinema Demo Reel Player */}
             <HeroReelStage onPlayReel={handleOpenReel} />
+            <div className="mt-4 flex justify-end">
+              <button
+                type="button"
+                onClick={() => {
+                  trackMetric("Availability Click");
+                  scrollToSection("contact");
+                }}
+                className="inline-flex items-center gap-2 border border-hover-ink/20 px-4 py-3 text-sm font-medium text-hover-ink hover:bg-hover-ink hover:text-hover-bone transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hover-ink"
+              >
+                Check my availability
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
           </div>
         </section>
 
@@ -668,6 +684,7 @@ export default function Home() {
                     <div className="flex flex-wrap items-center gap-3">
                       <a
                         href={`mailto:${CONTACT_INFO.email}`}
+                        onClick={() => trackMetric("Contact Click")}
                         className="font-display text-xl sm:text-2xl tracking-[-0.02em] text-hover-bone hover:text-hover-gray transition-colors underline underline-offset-4 decoration-hover-bone/25"
                       >
                         {CONTACT_INFO.email}
@@ -690,6 +707,7 @@ export default function Home() {
                       </p>
                       <a
                         href={CONTACT_INFO.phoneHref}
+                        onClick={() => trackMetric("Contact Click")}
                         className="text-sm sm:text-base text-hover-bone hover:text-hover-gray transition-colors"
                       >
                         {CONTACT_INFO.phone}

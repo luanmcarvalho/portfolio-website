@@ -10,6 +10,8 @@ const roboto = Roboto({
   display: "swap",
 });
 
+const analyticsDomain = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN?.trim();
+
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
@@ -103,6 +105,24 @@ export default function RootLayout({
     <html lang="en" className={`${roboto.variable} ${geistMono.variable}`}>
       <body className="font-sans antialiased bg-hover-bone text-hover-ink">
         {children}
+
+        {analyticsDomain ? (
+          <>
+            <Script
+              id="plausible-event-queue"
+              strategy="beforeInteractive"
+              dangerouslySetInnerHTML={{
+                __html:
+                  "window.plausible=window.plausible||function(){(window.plausible.q=window.plausible.q||[]).push(arguments)};",
+              }}
+            />
+            <Script
+              src="https://plausible.io/js/script.js"
+              data-domain={analyticsDomain}
+              strategy="afterInteractive"
+            />
+          </>
+        ) : null}
 
         <Script
           id="schema-structured-data"
