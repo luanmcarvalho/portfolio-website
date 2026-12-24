@@ -1,6 +1,9 @@
 import type { Config } from "tailwindcss";
 
 export default {
+  future: {
+    hoverOnlyWhenSupported: true,
+  },
   content: [
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
@@ -20,7 +23,7 @@ export default {
           obsidian: "#181718",
           charcoal: "#2E2D2E",
           gray: "#A6A5A3",
-          muted: "#6E6D6B",
+          muted: "#575654",
           bone: "#E7E7E3",
           boneLight: "#F0F0EC",
         },
@@ -29,6 +32,7 @@ export default {
       },
       transitionTimingFunction: {
         editorial: "cubic-bezier(0.22, 1, 0.36, 1)",
+        "out-ui": "cubic-bezier(0.23, 1, 0.32, 1)",
       },
     },
   },

@@ -6,7 +6,7 @@ import "./globals.css";
 const roboto = Roboto({
   variable: "--font-roboto",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "700"],
+  weight: ["400", "500", "700"],
   display: "swap",
 });
 
@@ -21,13 +21,14 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
+  viewportFit: "cover",
   themeColor: "#242324",
 };
 
 export const metadata: Metadata = {
   title: "Luan Carvalho | Senior Motion Designer & Creative Director",
   description:
-    "Senior 2D/3D Motion Designer and Creative Director with 7+ years in commercial animation. Medical student bringing scientific literacy to biotech, pharma, and medical technology projects.",
+    "Senior 2D/3D Motion Designer and Creative Director with 8+ years in commercial animation, AI-assisted creative workflows, and undergraduate medical studies at UNIESAMAZ bringing scientific literacy to HealthTech, biotech, and brand storytelling.",
   keywords: [
     "senior motion designer",
     "creative director",
@@ -35,11 +36,12 @@ export const metadata: Metadata = {
     "2D animation",
     "3D animation",
     "brand motion",
-    "medical animation",
+    "scientific visualization",
+    "healthtech motion design",
     "biotech animation",
     "art direction",
     "duik rigging",
-    "hybrid AI workflows",
+    "AI-assisted creative workflows",
     "post-production",
     "compositing",
     "Hover Studio",
@@ -56,15 +58,15 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Luan Carvalho | Senior Motion Designer & Creative Director",
     description:
-      "Senior Motion Designer & Creative Director with 7+ years crafting 2D/3D animation, creative direction, and post-production for global brands and studios including Superside, ContentoNY, BMW, Pringles, and Wizard.",
+      "Senior Motion Designer & Creative Director with 8+ years crafting 2D/3D animation, AI-assisted creative workflows, and scientific visual storytelling for global brands and studios including Superside, ContentoNY, BMW, Pringles, and Wizard.",
     url: "https://luanmcarvalho.com",
     siteName: "Luan Carvalho — Senior Motion Designer & Creative Director",
     images: [
       {
-        url: "/images/wizard-thumb.jpg",
+        url: "/images/reel-2026-thumb.jpg",
         width: 1920,
         height: 1080,
-        alt: "Luan Carvalho — Senior Motion Designer & Creative Director",
+        alt: "Luan Carvalho — Demo Reel 2026 | Senior Motion Designer & Creative Director",
       },
     ],
     locale: "en_US",
@@ -74,8 +76,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Luan Carvalho | Senior Motion Designer & Creative Director",
     description:
-      "Senior Motion Designer & Creative Director crafting 2D/3D animation, brand motion systems, and post-production for global brands.",
-    images: ["/images/wizard-thumb.jpg"],
+      "8+ years in commercial 2D/3D motion design, creative direction, AI-assisted production workflows, and scientific visual storytelling.",
+    images: ["/images/reel-2026-thumb.jpg"],
   },
   robots: {
     index: true,
@@ -126,7 +128,7 @@ export default function RootLayout({
                 "https://instagram.com/hover.2d",
               ],
               description:
-                "Senior Motion Designer & Creative Director with 7+ years of experience specializing in 2D/3D animation, brand motion design, post-production, and hybrid AI workflows.",
+                "Senior Motion Designer & Creative Director with 8+ years in commercial 2D/3D animation, brand motion systems, AI-assisted creative workflows, and undergraduate medical studies at UNIESAMAZ exploring scientific visualization.",
             }),
           }}
         />

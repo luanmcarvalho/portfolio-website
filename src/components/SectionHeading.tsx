@@ -11,6 +11,8 @@ interface SectionHeadingProps {
 /**
  * Official Hover Brand Guidelines dot-notation heading
  * (e.g. `work.selected`, `craft.disciplines`, `about.profile`).
+ * Uses WCAG AA-compliant secondary tones on both light (#575654 on #E7E7E3)
+ * and dark (#A6A5A3 on #242324) surfaces.
  */
 export default function SectionHeading({
   primary,
@@ -27,13 +29,24 @@ export default function SectionHeading({
         isDark ? "border-hover-bone/15" : "border-hover-ink/15"
       } ${className}`}
     >
-      <h2 className="font-display font-semibold tracking-[-0.03em] text-3xl sm:text-4xl md:text-5xl leading-none">
+      <h2 className="font-display font-semibold tracking-[-0.03em] text-3xl sm:text-4xl md:text-5xl leading-[1.05] text-balance">
         <span className={isDark ? "text-hover-bone" : "text-hover-ink"}>
           {primary}
         </span>
-        <span className="text-hover-gray">.</span>
+        <span
+          className={isDark ? "text-hover-gray" : "text-hover-muted"}
+          aria-hidden="true"
+        >
+          .
+        </span>
         {secondary && (
-          <span className="text-hover-gray font-normal">{secondary}</span>
+          <span
+            className={`font-normal ${
+              isDark ? "text-hover-gray" : "text-hover-muted"
+            }`}
+          >
+            {secondary}
+          </span>
         )}
       </h2>
       {meta && (

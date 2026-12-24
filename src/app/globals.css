@@ -71,11 +71,15 @@
   --hover-ink: #242324;
   --hover-obsidian: #181718;
   --hover-gray: #A6A5A3;
+  --hover-muted: #575654;
   --hover-bone: #E7E7E3;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-ui: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 96px;
   background-color: var(--hover-bone);
   color: var(--hover-ink);
 }
@@ -85,13 +89,22 @@ body {
   color: var(--hover-ink);
   font-family: var(--font-roboto), system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
   background-color: #242324;
   color: #E7E7E3;
+}
+
+/* Accessible keyboard focus indicator across light and dark surfaces */
+:where(a, button, input, textarea, [tabindex]):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* Prevent duplicate touch flash on controls with custom active press states */
+:where(a, button) {
+  -webkit-tap-highlight-color: transparent;
 }
 
 .container-editorial {
@@ -139,10 +152,10 @@ body {
 
 @keyframes subtle-breathe {
   0%, 100% {
-    transform: scale(1.015);
+    transform: scale(1.01);
   }
   50% {
-    transform: scale(1.045);
+    transform: scale(1.03);
   }
 }
 

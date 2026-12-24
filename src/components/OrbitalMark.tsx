@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef } from "react";
 
 interface OrbitalMarkProps {
   variant?: "light" | "dark";
@@ -17,14 +17,16 @@ const PLANET_CY = 56;
 const PLANET_R = 23;
 const TILT_DEG = -10;
 const ORBIT_DURATION_MS = 7500;
+const INITIAL_ANGLE = 0.52;
 
 /**
  * Mathematically pure elliptical orbital mark directly inspired by
  * Hover Brand Guidelines (BrandGuidelines_HOVER.pdf, pp. 6–7):
  * - True SVG elliptical arcs (C∞ smooth, zero Bézier kinks)
  * - Seamless depth-graded stroke with zero vertex seams
- * - Orthographic 3D circular orbit projection (natural sinusoidal ease at apsides)
- * - Frame-accurate front/back occlusion around the #A6A5A3 Hover orb
+ * - Orthographic 3D circular orbit projection with front/back occlusion
+ * - Direct SVG ref mutation inside rAF (zero React re-renders/frame)
+ * - Pauses automatically when offscreen, tab hidden, or prefers-reduced-motion
  */
 export default function OrbitalMark({
   variant = "dark",
@@ -32,38 +34,98 @@ export default function OrbitalMark({
   className = "",
 }: OrbitalMarkProps) {
   const gradientId = useId();
-  const [angle, setAngle] = useState(0.52);
+  const svgRef = useRef<SVGSVGElement>(null);
+  const backSatRef = useRef<SVGCircleElement>(null);
+  const frontSatRef = useRef<SVGCircleElement>(null);
 
   useEffect(() => {
+    const svg = svgRef.current;
+    const backSat = backSatRef.current;
+    const frontSat = frontSatRef.current;
+    if (!svg || !backSat || !frontSat) return;
+
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (mediaQuery.matches) return;
 
     let rafId = 0;
-    const startTime = performance.now();
-    const initialAngle = 0.52;
+    let isVisible = true;
+    let isTabVisible = !document.hidden;
+    let accumulatedMs = 0;
+    let lastNow = performance.now();
 
-    const tick = (now: number) => {
-      const elapsed = now - startTime;
-      const nextAngle =
-        initialAngle +
-        ((elapsed % ORBIT_DURATION_MS) / ORBIT_DURATION_MS) * Math.PI * 2;
-      setAngle(nextAngle);
-      rafId = requestAnimationFrame(tick);
+    const applyAngle = (angle: number) => {
+      const satX = ELLIPSE_CX + ELLIPSE_RX * Math.cos(angle);
+      const satY = ELLIPSE_CY + ELLIPSE_RY * Math.sin(angle);
+      const depthSin = Math.sin(angle);
+      const isFront = depthSin >= 0;
+      const satRadius = 4.2 + depthSin * 0.7;
+      const satOpacity = isFront ? "1" : "0.72";
+
+      const active = isFront ? frontSat : backSat;
+      const hidden = isFront ? backSat : frontSat;
+
+      active.setAttribute("cx", satX.toFixed(2));
+      active.setAttribute("cy", satY.toFixed(2));
+      active.setAttribute("r", satRadius.toFixed(2));
+      active.setAttribute("fill-opacity", satOpacity);
+      active.style.display = "";
+      hidden.style.display = "none";
     };
 
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
+    const tick = (now: number) => {
+      const delta = Math.min(100, Math.max(0, now - lastNow));
+      lastNow = now;
+      accumulatedMs = (accumulatedMs + delta) % ORBIT_DURATION_MS;
+      const nextAngle =
+        INITIAL_ANGLE + (accumulatedMs / ORBIT_DURATION_MS) * Math.PI * 2;
+      applyAngle(nextAngle);
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    const start = () => {
+      if (rafId || !isVisible || !isTabVisible) return;
+      lastNow = performance.now();
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    const stop = () => {
+      if (!rafId) return;
+      window.cancelAnimationFrame(rafId);
+      rafId = 0;
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible && isTabVisible) start();
+        else stop();
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(svg);
+
+    const handleVisibility = () => {
+      isTabVisible = !document.hidden;
+      if (isVisible && isTabVisible) start();
+      else stop();
+    };
+    document.addEventListener("visibilitychange", handleVisibility);
+
+    start();
+
+    return () => {
+      stop();
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", handleVisibility);
+    };
   }, []);
 
   const strokeColor = variant === "dark" ? "#E7E7E3" : "#242324";
   const satelliteColor = variant === "dark" ? "#E7E7E3" : "#242324";
 
-  const satX = ELLIPSE_CX + ELLIPSE_RX * Math.cos(angle);
-  const satY = ELLIPSE_CY + ELLIPSE_RY * Math.sin(angle);
-  const depthSin = Math.sin(angle); // -1 = farthest back, +1 = closest front
-  const isFront = depthSin >= 0;
-  const satRadius = 4.2 + depthSin * 0.7; // subtle 3D foreshortening (3.5 → 4.9)
-  const satOpacity = isFront ? 1 : 0.72;
+  const initX = ELLIPSE_CX + ELLIPSE_RX * Math.cos(INITIAL_ANGLE);
+  const initY = ELLIPSE_CY + ELLIPSE_RY * Math.sin(INITIAL_ANGLE);
+  const initR = 4.2 + Math.sin(INITIAL_ANGLE) * 0.7;
 
   const leftX = ELLIPSE_CX - ELLIPSE_RX;
   const rightX = ELLIPSE_CX + ELLIPSE_RX;
@@ -80,6 +142,7 @@ export default function OrbitalMark({
 
   return (
     <svg
+      ref={svgRef}
       viewBox="0 0 240 112"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -111,15 +174,15 @@ export default function OrbitalMark({
         />
 
         {/* 2. Satellite when passing BEHIND the planet */}
-        {!isFront && (
-          <circle
-            cx={satX}
-            cy={satY}
-            r={satRadius}
-            fill={satelliteColor}
-            fillOpacity={satOpacity}
-          />
-        )}
+        <circle
+          ref={backSatRef}
+          cx={initX}
+          cy={initY}
+          r={initR}
+          fill={satelliteColor}
+          fillOpacity="0.72"
+          style={{ display: "none" }}
+        />
 
         {/* 3. Core Hover Gray Orb (#A6A5A3) */}
         <circle cx={PLANET_CX} cy={PLANET_CY} r={PLANET_R} fill="#A6A5A3" />
@@ -132,15 +195,14 @@ export default function OrbitalMark({
         />
 
         {/* 5. Satellite when passing IN FRONT of the planet */}
-        {isFront && (
-          <circle
-            cx={satX}
-            cy={satY}
-            r={satRadius}
-            fill={satelliteColor}
-            fillOpacity={satOpacity}
-          />
-        )}
+        <circle
+          ref={frontSatRef}
+          cx={initX}
+          cy={initY}
+          r={initR}
+          fill={satelliteColor}
+          fillOpacity="1"
+        />
       </g>
     </svg>
   );
