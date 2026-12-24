@@ -22,18 +22,6 @@ export interface VideoItem {
   objectPosition?: string;
 }
 
-/**
- * ============================================================================
- * HERO DEMO REEL CONFIGURATION (45–60s SHOWREEL)
- * ----------------------------------------------------------------------------
- * To plug in your final Demo Reel once uploaded:
- *   1. Update `vimeoId` & `vimeoUrl` below with your Vimeo reel ID.
- *   2. Update `duration` (e.g. "00:54"), `title` ("Demo Reel 2026"),
- *      and `subtitle` ("Selected Animation, Design & Post-Production").
- *   3. (Optional) Drop a short muted MP4 loop into `/public/videos/reel-loop.mp4`
- *      and set `loopVideoUrl: "/videos/reel-loop.mp4"` for instant autoplay!
- * ============================================================================
- */
 export const DEMO_REEL: VideoItem & {
   badge: string;
   subtitle: string;
@@ -233,7 +221,7 @@ export const DISCIPLINES = [
       "2D & 3D Commercial Spots",
       "Brand Launch Films",
       "Kinetic Typography",
-      "Product & UI Storytelling",
+      "Editable After Effects Systems",
     ],
   },
   {
@@ -241,26 +229,51 @@ export const DISCIPLINES = [
     name: "design",
     subtitle: "Direction · Systems",
     description:
-      "Art direction, styleframes, and scalable motion languages developed in close collaboration with creative directors, agencies, and in-house teams.",
+      "Art direction, styleframes, and scalable motion languages developed with creative directors, global agencies, and science-driven product teams.",
     deliverables: [
       "Art Direction & Styleframes",
       "Motion Identity Systems",
-      "Storyboarding & Boards",
+      "Scientific & Product Visuals",
       "Look Development",
     ],
   },
   {
     index: "03",
     name: "post-production",
-    subtitle: "Compositing · Finishing",
+    subtitle: "Compositing · AI Workflows",
     description:
-      "Clean compositing, VFX integration, editorial pacing, and broadcast-ready delivery engineered for agencies, production houses, and live-action shoots.",
+      "Clean compositing, editorial pacing, and AI-assisted pre-production workflows engineered for agencies, production houses, and remote global pipelines.",
     deliverables: [
       "Live-Action Compositing",
       "VFX Cleanup & Tracking",
-      "Editorial Pacing & Cutdowns",
+      "AI-Assisted Pre-Viz & Pipelines",
       "Broadcast & Digital Mastering",
     ],
+  },
+];
+
+/** Coherent personal intersection: Art/Motion + AI Workflows + Medicine/Science */
+export const INTERSECTION_PILLARS = [
+  {
+    index: "01",
+    title: "Art & Motion Direction",
+    meta: "8+ Years Commercial",
+    description:
+      "Senior 2D/3D animation, brand motion systems, and creative direction delivered for global brands and remote international studios.",
+  },
+  {
+    index: "02",
+    title: "AI-Assisted Creative Workflows",
+    meta: "Systems · Automation",
+    description:
+      "Practical integration of AI ideation, lookdev acceleration, and repeatable production tooling paired with hands-on keyframe craft.",
+  },
+  {
+    index: "03",
+    title: "Medicine & Scientific Literacy",
+    meta: "UNIESAMAZ · 3rd Sem (Jan 2027)",
+    description:
+      "Undergraduate medical student building foundational fluency in anatomy and mechanism-of-action references for HealthTech and biotech storytelling.",
   },
 ];
 
@@ -269,7 +282,8 @@ export const PRODUCTION_STACK = [
   "Cinema 4D / Blender",
   "Duik Rigging",
   "Illustrator / Photoshop",
-  "Hybrid AI Workflows",
+  "AI-Assisted Workflows",
+  "Editable Motion Systems",
 ];
 
 export const INTERNATIONAL_PARTNERS = [
@@ -284,7 +298,7 @@ export const PIPELINE_TOOLS = [
   "Cinema 4D / Blender",
   "Duik Rigging",
   "Illustrator / Photoshop",
-  "Hybrid AI Workflows",
+  "AI-Assisted Workflows",
   "Premiere Pro",
   "Compositing",
   "Styleframes",
@@ -295,7 +309,7 @@ export const CONTACT_INFO = {
   name: "Luan Carvalho",
   role: "Senior Motion Designer & Creative Director",
   studio: "Hover Studio",
-  experience: "7+ Years",
+  experience: "8+ Years",
   email: "luan@luanmcarvalho.com",
   phone: "+55 (91) 99158-9315",
   phoneHref: "tel:+5591991589315",
